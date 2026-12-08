@@ -1,32 +1,19 @@
-import { Box, Flex, Text, Link as ChakraLink, Center } from "@chakra-ui/react";
-import { MenuHeaderItem } from "../MenuHeaderItem";
-import Link from "next/link";
-import { Carousel } from "../Carousel";
+import { projects } from "@/content/projects";
+import { ProjectCard } from "../ProjectCard";
 
-interface ProjectsSectionProps {}
-
-export const ProjectsSection: React.FC<ProjectsSectionProps> = () => {
-	return (
-		<>
-			<Flex id={"projects"} flexDir={"column"} alignItems={"center"}>
-				<Flex w={"100%"} alignItems={"center"} justifyContent={"space-between"}>
-					<Flex mt={{ base: "5rem", md: "7rem" }}>
-						<Text color={"primary"} fontSize={{ base: "2rem", md: "2.5rem" }}>
-							#
-						</Text>
-						<Text
-							fontSize={{ base: "2rem", md: "2.5rem" }}
-							color={"white"}
-							_hover={{ color: "white", transition: "0.5s" }}
-						>
-							projetos
-						</Text>
-					</Flex>
-				</Flex>
-				<Flex mt={"2rem"}>
-					<Carousel />
-				</Flex>
-			</Flex>
-		</>
-	);
-};
+export const ProjectsSection = () => (
+  <section id="projects" className="section projects-section" aria-labelledby="projects-title">
+    <div className="content-wrap">
+      <div className="section-heading">
+        <p className="eyebrow"><span aria-hidden="true">#</span> projetos</p>
+        <h2 id="projects-title">O que ando <em>construindo.</em></h2>
+        <p>De sistemas para restaurantes a ferramentas que criei para trabalhar melhor. Aqui estão alguns projetos que mostram por onde tenho passado.</p>
+      </div>
+      <div className="project-grid">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index + 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+);

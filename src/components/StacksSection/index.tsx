@@ -1,62 +1,20 @@
-import { Flex, Text, Wrap, WrapItem } from "@chakra-ui/react";
-import { HtmlIcon } from "../IconsComponents/HtmlIcon";
-import { CssIcon } from "../IconsComponents/CssIcon";
-import { JavascriptIcon } from "../IconsComponents/JavascriptIcon";
-import { TypescriptIcon } from "../IconsComponents/TypescriptIcon";
-import { ReactIcon } from "../IconsComponents/ReactIcon";
-import { NextIcon } from "../IconsComponents/NextIcon";
-import { NodeIcon } from "../IconsComponents/NodeIcon";
-import { NestIcon } from "../IconsComponents/NestIcon";
+const capabilities = [
+  { title: "Interface & produto", description: "Construo interfaces web com React e Next.js, olhando para o fluxo que a pessoa percorre." },
+  { title: "APIs & dados", description: "Desenvolvo serviços com Node.js e NestJS, integro APIs e trabalho com regras de negócio e persistência." },
+  { title: "Mobile & operação", description: "Trabalho com React Native e com aplicações que precisam continuar úteis depois de entrar em produção." },
+];
 
-interface StacksSectionProps {}
-
-export const StacksSection: React.FC<StacksSectionProps> = () => {
-	return (
-		<>
-			<Flex display={{ base: "block", xl: "block" }} width={"100%"}>
-				<Flex mt={{ base: "5rem", md: "7rem" }}>
-					<Text color={"primary"} fontSize={{ base: "2rem", md: "2.5rem" }}>
-						#
-					</Text>
-					<Text
-						fontSize={{ base: "2rem", md: "2.5rem" }}
-						color={"white"}
-						_hover={{ color: "white", transition: "0.5s" }}
-					>
-						tecnologias
-					</Text>
-				</Flex>
-				<Wrap
-					spacing={{ base: "3.5rem", md: "7rem" }}
-					justify={"center"}
-					mt={{ base: "2rem", md: "3rem" }}
-				>
-					<WrapItem>
-						<HtmlIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-					<WrapItem>
-						<CssIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-					<WrapItem>
-						<JavascriptIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-					<WrapItem>
-						<TypescriptIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-					<WrapItem>
-						<ReactIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-					<WrapItem>
-						<NextIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-					<WrapItem>
-						<NodeIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-					<WrapItem>
-						<NestIcon boxSize={{ base: "3rem", md: "3.5rem" }} />
-					</WrapItem>
-				</Wrap>
-			</Flex>
-		</>
-	);
-};
+export const StacksSection = () => (
+  <div className="capabilities" aria-label="Áreas de atuação">
+    <p className="field-label">Onde costumo atuar</p>
+    {capabilities.map((capability, index) => (
+      <div className="capability" key={capability.title}>
+        <span aria-hidden="true">0{index + 1}</span>
+        <div>
+          <h3>{capability.title}</h3>
+          <p>{capability.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+);

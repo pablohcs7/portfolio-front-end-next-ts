@@ -1,68 +1,70 @@
-import {
-	IconButton,
-	Image,
-	List,
-	Modal,
-	ModalBody,
-	ModalContent,
-	ModalOverlay,
-	useDisclosure,
-	Flex,
-	ListItem
-} from "@chakra-ui/react";
+"use client";
+
+import { Modal, ModalBody, ModalContent, ModalOverlay, useDisclosure, usePrefersReducedMotion } from "@chakra-ui/react";
+import { useRef, useState } from "react";
 import { MenuHeaderItem } from "../MenuHeaderItem";
-import { HeaderModal } from "../HeaderModal/Index";
 
-interface HeaderMenuProps {}
+const destinations = [
+  { id: "home", label: "Início" },
+  { id: "projects", label: "Projetos" },
+  { id: "about", label: "Sobre" },
+  { id: "contacts", label: "Contato" },
+];
 
-export const MenuHeader: React.FC<HeaderMenuProps> = () => {
-	const { isOpen, onOpen, onClose } = useDisclosure();
+export const MenuHeader = () => {
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const pendingDestination = useRef<string | null>(null);
+  const [returnFocusOnClose, setReturnFocusOnClose] = useState(true);
 
-	return (
-		<>
-			<IconButton
-				aria-label="Menu"
-				border={"none"}
-				colorScheme={"customBackground"}
-				onClick={onOpen}
-				icon={
-					<Image
-						src={"/icons/MenuIcon.svg"}
-						boxSize={{ base: "24px", md: "32px" }}
-					/>
-				}
-			/>
+  const closeMenu = () => {
+    pendingDestination.current = null;
+    setReturnFocusOnClose(true);
+    onClose();
+  };
 
-			<Modal isOpen={isOpen} onClose={onClose} size={"full"} returnFocusOnClose={false}>
-				<ModalOverlay />
-				<ModalContent backgroundColor={"customBackground"}>
-					<HeaderModal closeMenu={onClose} />
-					<ModalBody mt={"3rem"}>
-						<List>
-							<Flex flexDir={"column"} gap={"2rem"}>
-								<ListItem onClick={() => onClose()}>
-									<MenuHeaderItem optionLink="#home" optionName="home" />
-								</ListItem>
-								<ListItem onClick={() => onClose()}>
-									<MenuHeaderItem optionLink="#about" optionName="sobre mim" />
-								</ListItem>
-								<ListItem onClick={() => onClose()}>
-									<MenuHeaderItem
-										optionLink="#projects"
-										optionName="projetos"
-									/>
-								</ListItem>
-								<ListItem onClick={() => onClose()}>
-									<MenuHeaderItem
-										optionLink="#contacts"
-										optionName="contatos"
-									/>
-								</ListItem>
-							</Flex>
-						</List>
-					</ModalBody>
-				</ModalContent>
-			</Modal>
-		</>
-	);
+  const navigate = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    pendingDestination.current = id;
+    setReturnFocusOnClose(false);
+    onClose();
+  };
+
+  const afterClose = () => {
+    const id = pendingDestination.current;
+    if (!id) return;
+    pendingDestination.current = null;
+    const section = document.getElementById(id);
+    const heading = section?.querySelector<HTMLElement>("h1, h2");
+    window.history.pushState(null, "", `#${id}`);
+    section?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    heading?.setAttribute("tabindex", "-1");
+    requestAnimationFrame(() => requestAnimationFrame(() => heading?.focus({ preventScroll: true })));
+  };
+
+  return (
+    <>
+      <button ref={triggerRef} className="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded={isOpen} aria-controls="mobile-navigation" onClick={() => { setReturnFocusOnClose(true); onOpen(); }}>
+        <span /><span />
+      </button>
+      <Modal isOpen={isOpen} onClose={closeMenu} onCloseComplete={afterClose} size="full" motionPreset={prefersReducedMotion ? "none" : "scale"} returnFocusOnClose={returnFocusOnClose} finalFocusRef={triggerRef}>
+        <ModalOverlay className="mobile-menu-overlay" />
+        <ModalContent className="mobile-menu-panel" backgroundColor="#11141b" borderRadius="0" margin="0" aria-label="Navegação do portfólio">
+          <div className="mobile-menu-head">
+            <span>Pablo<span className="brand-dot">.</span></span>
+            <button className="menu-close" type="button" onClick={closeMenu} aria-label="Fechar menu">×</button>
+          </div>
+          <ModalBody className="mobile-menu-body">
+            <nav id="mobile-navigation" aria-label="Navegação móvel">
+              {destinations.map(({ id, label }) => (
+                <MenuHeaderItem key={id} optionLink={`#${id}`} optionName={label} onNavigate={navigate(id)} />
+              ))}
+            </nav>
+            <p>Web, mobile e backend para o que precisa funcionar no dia a dia.</p>
+          </ModalBody>
+        </ModalContent>
+      </Modal>
+    </>
+  );
 };

@@ -1,89 +1,58 @@
-import {
-	Box,
-	Card,
-	CardFooter,
-	CardHeader,
-	Divider,
-	Flex,
-	Text
-} from "@chakra-ui/react";
-import ChakraNextImage from "../ChakraNextImage";
-import { CardButton } from "../CardButton";
+import type { Project } from "@/content/projects";
+import type { CSSProperties } from "react";
 
-export interface ProjectCardProps {
-	title: string;
-	description: string;
-	techs: string[];
-	urlProduction: string;
-	urlRepo: string;
-	image: string;
-}
-
-export const ProjectCard: React.FC<ProjectCardProps> = ({
-	title,
-	description,
-	techs,
-	urlProduction,
-	urlRepo,
-	image
-}) => {
-	return (
-		<>
-				<Card
-					w={"16.25rem"}
-					height={"19.625rem"}
-					border={"1px solid"}
-					borderColor={"secondary"}
-					bgColor={"customBackground"}
-					borderRadius={"0"}
-				>
-					<CardHeader p={"0"} border={"none"}>
-						<Box>
-							<ChakraNextImage
-								src={image}
-								alt={"An image about the project"}
-								width={"250"}
-								height={"250"}
-								w={"100%"}
-								h={"132px"}
-								objectFit={"cover"}
-							/>
-						</Box>
-						<Divider color={"secondary"} />
-					</CardHeader>
-					<Flex flexDir={"column"} p={"0"} border={"none"}>
-						<Flex padding={"6px"} gap={"6px"}>
-							{techs.map((tech, index) => (
-								<Text key={index} color={"secondary"}>
-									{tech}
-								</Text>
-							))}
-						</Flex>
-						<Divider color={"secondary"} />
-						<Flex flexDirection={"column"} padding={"0.875rem"}>
-							<Text fontSize={"1.25rem"} color={"white"}>
-								{title}
-							</Text>
-							<Text mt={"0.875rem"} fontSize={"0.8rem"} color={"secondary"}>
-								{description}
-							</Text>
-						</Flex>
-					</Flex>
-					<CardFooter p={"0.875rem"} paddingTop={"0"} border={"none"}>
-						<Flex gap={"0.875rem"} width={"100%"}>
-							<CardButton
-								buttonText="Ver site"
-								iconSrc="/icons/Play.svg"
-								url={urlProduction}
-							/>
-							<CardButton
-								buttonText="Repo"
-								iconSrc="/icons/Github.svg"
-								url={urlRepo}
-							/>
-						</Flex>
-					</CardFooter>
-				</Card>
-		</>
-	);
+type ProjectCardProps = {
+  project: Project;
+  index: number;
 };
+
+export const ProjectCard = ({ project, index }: ProjectCardProps) => (
+  <article id={project.id} className={`project-card${project.visual ? ` project-card--${project.visual}` : ""}${project.visual && project.visualStory ? "" : " project-card--text-only"}`} aria-labelledby={`${project.id}-title`} tabIndex={0}>
+    <div className="project-card-top">
+      <span className="project-index">{String(index).padStart(2, "0")}</span>
+      <span className="project-category">{project.category}</span>
+    </div>
+    <div className="project-card-body">
+      <div className="project-card-copy">
+        <h3 id={`${project.id}-title`}>{project.name}</h3>
+        <div className="project-field">
+          <p className="field-label">O projeto</p>
+          <p>{project.description}</p>
+        </div>
+        <div className="project-field">
+          <p className="field-label">O que faço</p>
+          <p>{project.work}</p>
+        </div>
+      </div>
+      {project.visual && project.visualStory && (
+        <figure className={`project-visual project-visual--${project.visual}`}>
+          <figcaption>{project.visualStory.heading}</figcaption>
+          <ol className="visual-steps">
+            {project.visualStory.steps.map((step, stepIndex) => (
+              <li key={step} style={{ "--step-index": stepIndex } as CSSProperties}>
+                <span className="visual-step-number">{String(stepIndex + 1).padStart(2, "0")}</span>
+                <strong>{step}</strong>
+              </li>
+            ))}
+          </ol>
+          {project.visualStory.outcome && <p className="visual-outcome"><span aria-hidden="true">↳</span><span className="visual-outcome-label">{project.visualStory.outcome}</span></p>}
+        </figure>
+      )}
+    </div>
+    <div className="project-card-bottom">
+      {!!project.stack?.length && (
+        <div className="project-stack">
+          <span className="field-label">{project.stackLabel ?? "Stack"}</span>
+          <ul aria-label={`${project.stackLabel ?? "Stack"} de ${project.name}`}>
+            {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
+          </ul>
+        </div>
+      )}
+      {project.publicUrl && (
+        <a className="project-link" href={project.publicUrl} target="_blank" rel="noopener noreferrer">
+          Ver repositório<span className="sr-only"> do FRIDAY</span> <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+  </article>
+);

@@ -1,49 +1,22 @@
-import { Box, Flex, Text } from "@chakra-ui/react";
-import { StackTypewriter } from "./StackTypewriter";
 import { HomeImageContainer } from "../HomeImageContainer";
-import { CurrentlyWorking } from "../CurrentlyWorking";
 
-interface IntroductionSectionProps {}
-
-export const IntroductionSection: React.FC<IntroductionSectionProps> = () => {
-	return (
-		<>
-			<Flex
-				id={"home"}
-				display={{ base: "block", xl: "flex" }}
-				alignItems={{ xl: "center" }}
-				justifyContent={"space-between"}
-			>
-				<Box maxW={{ xl: "27rem" }}>
-					<Box>
-						<Text
-							as={"h2"}
-							fontFamily={"base"}
-							color={"white"}
-							fontSize={{ base: "2rem", md: "2.5rem" }}
-							fontWeight={"semibold"}
-							width={{ lg: "34rem", xl: "100%" }}
-						>
-							Pablo é um desenvolvedor web
-						</Text>
-						<StackTypewriter />
-					</Box>
-					<Text
-						mt={"1.625rem"}
-						fontFamily={"base"}
-						fontSize={{ base: "md", md: "lg" }}
-						color={"secondary"}
-						width={{ lg: "34rem", xl: "100%" }}
-					>
-						Ele constrói sites e aplicações tanto web quanto mobile prezando
-						pelo design, intuitividade e performance.
-					</Text>
-				</Box>
-				<Flex flexDir={"column"} alignItems={"center"} mt={{ lg: "2rem" }}>
-					<HomeImageContainer />
-					<CurrentlyWorking />
-				</Flex>
-			</Flex>
-		</>
-	);
-};
+export const IntroductionSection = ({ cosmicPaused, onToggleCosmicMotion }: { cosmicPaused: boolean; onToggleCosmicMotion: () => void }) => (
+  <section id="home" className="hero section" aria-labelledby="hero-title">
+    <div className="content-wrap hero-layout">
+      <div className="hero-copy">
+        <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true">#</span> Pablo Henrique / Desenvolvedor full stack</p>
+        <h1 id="hero-title">Código para o que vem <span>depois do deploy.</span></h1>
+        <p className="hero-lead">Sou Pablo. Trabalho entre web, mobile e backend — construindo produto novo e cuidando do que já está em produção.</p>
+        <div className="hero-actions">
+          <a className="action action-primary" href="#projects">Ver trabalho <span aria-hidden="true">↘</span></a>
+          <a className="action action-secondary" href="#contacts">Vamos conversar <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <HomeImageContainer paused={cosmicPaused} onToggleMotion={onToggleCosmicMotion} />
+    </div>
+    <div className="content-wrap hero-bottom" aria-hidden="true">
+      <span>WEB · MOBILE · BACKEND</span>
+      <span>PORTFÓLIO / PABLO</span>
+    </div>
+  </section>
+);
